@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Crawl Anomaly Detector Terminal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d0a10;
+      --panel: #15111a;
+      --terminal: #09070b;
+      --border: #3c2c43;
+      --text: #f4eee7;
+      --muted: #b8b0bc;
+      --accent: #f0b18c;
+      --green: #c8f28a;
+      --cyan: #8fd8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #0d0a10, #070609 82%);
+      color: var(--text);
+    }
+    .frame {
+      width: 1520px;
+      height: 820px;
+      margin: 40px;
+      padding: 42px 44px;
+      border-radius: 34px;
+      border: 1px solid #32223a;
+      background: rgba(21, 17, 26, 0.96);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 18px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 24px 0 22px;
+      max-width: 1240px;
+      font: 700 50px/1.06 Georgia, "Times New Roman", serif;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: 18px;
+      height: 640px;
+    }
+    .terminal {
+      border-radius: 28px;
+      border: 1px solid #503857;
+      background: var(--terminal);
+      padding: 28px 30px;
+      color: var(--green);
+      font: 20px/1.52 Consolas, monospace;
+      white-space: pre-wrap;
+    }
+    .summary {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+    }
+    .card {
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: #201827;
+      padding: 24px 26px;
+    }
+    .label {
+      color: var(--cyan);
+      font-size: 14px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .card h2 {
+      margin: 14px 0 10px;
+      font: 700 34px/1.08 Georgia, "Times New Roman", serif;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.34;
+    }
+    .list {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: #e6e0e7;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .list li + li { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="eyebrow">Terminal Analysis Surface</div>
+    <h1>The CLI stays compact, but it still lands the operational story clearly.</h1>
+    <div class="layout">
+      <div class="terminal">Crawl Anomaly Detector
+======================
+Input: data/sample-crawl.csv
+Records analyzed: 12
+Average response: 510ms
+Crawler-facing errors: 5
+Overall anomaly score: 87
+
+[HIGH] error_surge (score 87)
+Summary: Crawler-facing error volume suggests
+a real indexing disruption.
+Evidence:
+  - 503 /platform/api 2026-05-10T08:15:00Z
+  - 503 /platform/api 2026-05-10T08:20:00Z
+  - 429 /security/trust-center 2026-05-10T08:45:00Z
+  - 404 /docs/migrations 2026-05-10T08:50:00Z
+  - 404 /docs/migrations 2026-05-10T08:55:00Z
+
+Next action:
+Stabilize failing routes and recheck crawl behavior.</div>
+      <div class="summary">
+        <div class="card">
+          <div class="label">Why This Shape Works</div>
+          <h2>Operators can see the issue and the action without leaving the terminal.</h2>
+          <p>The output format is tuned for search and platform review, not just Rust correctness.</p>
+        </div>
+        <div class="card">
+          <div class="label">Report Layers</div>
+          <ul class="list">
+            <li>dataset summary first</li>
+            <li>severity and score on each anomaly</li>
+            <li>evidence list per issue family</li>
+            <li>clear next action instead of vague hints</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

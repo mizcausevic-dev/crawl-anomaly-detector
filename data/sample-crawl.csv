@@ -1,0 +1,13 @@
+timestamp,url,status_code,user_agent_class,crawl_type,response_ms,canonical_state,indexability,depth,change_pct
+2026-05-10T08:00:00Z,/platform,200,googlebot,html,182,self,indexable,1,2
+2026-05-10T08:05:00Z,/platform/pricing,200,googlebot,html,224,self,indexable,2,4
+2026-05-10T08:10:00Z,/platform/docs,200,googlebot,html,198,self,indexable,2,1
+2026-05-10T08:15:00Z,/platform/api,503,googlebot,html,1430,self,indexable,2,0
+2026-05-10T08:20:00Z,/platform/api,503,googlebot,html,1510,self,indexable,2,0
+2026-05-10T08:25:00Z,/launch-kit,200,googlebot,html,264,self,noindex,2,-36
+2026-05-10T08:30:00Z,/launch-kit,200,bingbot,html,278,self,noindex,2,-34
+2026-05-10T08:35:00Z,/resources/launch-kit,200,googlebot,html,208,mismatch,indexable,3,-24
+2026-05-10T08:40:00Z,/security,200,googlebot,html,189,self,indexable,1,3
+2026-05-10T08:45:00Z,/security/trust-center,429,googlebot,html,982,self,indexable,2,-14
+2026-05-10T08:50:00Z,/docs/migrations,404,googlebot,html,334,self,indexable,3,-42
+2026-05-10T08:55:00Z,/docs/migrations,404,bingbot,html,322,self,indexable,3,-40

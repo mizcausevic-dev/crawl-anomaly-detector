@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Crawl Anomaly Detector Hero</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d0a10;
+      --panel: #15111a;
+      --panel-2: #201827;
+      --border: #3c2c43;
+      --text: #f4eee7;
+      --muted: #b8b0bc;
+      --accent: #f0b18c;
+      --accent-2: #8fd8ff;
+      --positive: #c8f28a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #291824, transparent 36%),
+        linear-gradient(180deg, #0d0a10, #08070a 78%);
+      color: var(--text);
+    }
+    .frame {
+      width: 1520px;
+      height: 820px;
+      margin: 40px;
+      padding: 42px 46px;
+      border-radius: 34px;
+      border: 1px solid #32223a;
+      background: rgba(21, 17, 26, 0.96);
+    }
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: 18px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 26px 0 14px;
+      max-width: 1180px;
+      font: 700 60px/1.03 Georgia, "Times New Roman", serif;
+    }
+    .lead {
+      margin: 0;
+      max-width: 1100px;
+      color: var(--muted);
+      font-size: 26px;
+      line-height: 1.38;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .metric {
+      height: 164px;
+      padding: 22px 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .metric-label {
+      color: #dfc6d6;
+      font-size: 14px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .metric-value {
+      margin-top: 24px;
+      font: 700 60px/1 Georgia, "Times New Roman", serif;
+    }
+    .metric-copy {
+      margin-top: 10px;
+      color: #ddd6df;
+      font-size: 18px;
+      line-height: 1.28;
+    }
+    .lane {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .decision, .surfaces {
+      border-radius: 28px;
+      border: 1px solid #4f3a57;
+      background: #1b1521;
+      padding: 26px 30px;
+    }
+    .section-label {
+      color: #ffd2ea;
+      font-size: 14px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .decision h2 {
+      margin: 14px 0 12px;
+      max-width: 620px;
+      font: 700 40px/1.08 Georgia, "Times New Roman", serif;
+    }
+    .decision p {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.36;
+    }
+    .surface-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .surface-card {
+      min-height: 124px;
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      background: #231a2b;
+      border: 1px solid #43314a;
+    }
+    .surface-title {
+      color: var(--positive);
+      font-size: 14px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .surface-copy {
+      margin-top: 12px;
+      color: #e9e1e7;
+      font: 600 26px/1.12 Georgia, "Times New Roman", serif;
+    }
+    .surface-note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.28;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="eyebrow">Crawl Anomaly Detector</div>
+    <h1>Turn crawler-facing instability into a response order the search team can actually use.</h1>
+    <p class="lead">A performance-minded Rust utility for parsing crawl events, isolating high-signal regressions, and surfacing indexing risk with evidence, scores, and next actions.</p>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-label">Records</div>
+        <div class="metric-value">12</div>
+        <div class="metric-copy">Crawl events in the current review window</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Error Pages</div>
+        <div class="metric-value">5</div>
+        <div class="metric-copy">Crawler-facing failures worth escalation</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg Response</div>
+        <div class="metric-value">510</div>
+        <div class="metric-copy">Milliseconds across the sample set</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Anomaly Score</div>
+        <div class="metric-value">87</div>
+        <div class="metric-copy">High-signal crawl regression</div>
+      </div>
+    </section>
+
+    <section class="lane">
+      <div class="decision">
+        <div class="section-label">Current Detection Lane</div>
+        <h2>Error surge, canonical drift, and visibility loss are clustering around launch and migration paths.</h2>
+        <p>The detector is shaped to explain why crawl quality moved, not just that a metric changed.</p>
+      </div>
+      <div class="surfaces">
+        <div class="section-label">Pressure Surfaces</div>
+        <div class="surface-grid">
+          <div class="surface-card">
+            <div class="surface-title">Platform API</div>
+            <div class="surface-copy">503 burst</div>
+            <div class="surface-note">Repeated crawler-facing failures on a key product lane.</div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-title">Launch Kit</div>
+            <div class="surface-copy">Noindex drift</div>
+            <div class="surface-note">Launch pages are losing visibility under active crawl demand.</div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-title">Trust Center</div>
+            <div class="surface-copy">429 pressure</div>
+            <div class="surface-note">Rate limiting is touching governed documentation paths.</div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-title">Docs Migration</div>
+            <div class="surface-copy">404 carryover</div>
+            <div class="surface-note">Legacy routes are still leaking failure signals into the crawl set.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
